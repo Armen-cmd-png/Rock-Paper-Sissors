@@ -1,0 +1,155 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: radial-gradient(circle at top, #1e1b2e, #0f0d17);
+  color: #fff;
+  font-family: "Poppins", sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  text-align: center;
+  background: rgba(0,0,0,0.6);
+  padding: 3rem 2rem;
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+  width: 90%;
+  max-width: 600px;
+  backdrop-filter: blur(10px);
+}
+
+.message {
+  font-size: 2rem;
+  font-weight: 600;
+  color: #ffcc70;
+  margin-bottom: 40px;
+  text-shadow: 0 0 15px rgba(255,204,112,0.5);
+}
+
+.images {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 50px;
+  margin-bottom: 40px;
+}
+
+.images p {
+  width: 100%;
+  text-align: center;
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: #ffd700;
+}
+
+.computer img,
+.player img {
+  width: 120px;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.computer img:hover,
+.player img:hover {
+  transform: scale(1.1);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.7);
+}
+
+.points {
+  font-size: 1.2em;
+  margin-bottom: 40px;
+  color: #e4e4e4;
+}
+
+.points span {
+  font-weight: bold;
+  color: #ff9f43;
+}
+
+.options {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.options button {
+  background: linear-gradient(135deg, #ff9f43, #ff6f61);
+  color: #fff;
+  font-family: "Poppins", sans-serif;
+  font-size: 1em;
+  font-weight: 600;
+  border: none;
+  padding: 0.8em 2em;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+  transition: all 0.3s ease;
+}
+
+.options button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+}
+
+.shakeComputer {
+  animation: shake 0.8s ease;
+}
+
+.shakePlayer {
+  animation: shake 0.8s ease;
+}
+
+.win {
+  animation: winFlash 1s ease-out;
+}
+
+.lose {
+  animation: loseFlash 1s ease-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(15deg); }
+  50% { transform: rotate(-15deg); }
+  75% { transform: rotate(15deg); }
+}
+
+@keyframes winFlash {
+  0% { box-shadow: 0 0 20px #00ff99; transform: scale(1.1); }
+  50% { box-shadow: 0 0 50px #00ff99; transform: scale(1.25); }
+  100% { box-shadow: 0 0 20px #00ff99; transform: scale(1); }
+}
+
+@keyframes loseFlash {
+  0% { box-shadow: 0 0 20px #ff5555; transform: scale(1.1); }
+  50% { box-shadow: 0 0 50px #ff0000; transform: scale(1.25); }
+  100% { box-shadow: 0 0 20px #ff5555; transform: scale(1); }
+}
+
+@media (max-width: 768px) {
+  .images {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .options {
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+  }
+
+  .options button {
+    width: 180px;
+  }
+}
